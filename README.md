@@ -1,16 +1,51 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# My Products Store - React Project
 
-Currently, two official plugins are available:
+## Project Description
+This project is a products explorer application built using React and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It allows users to browse products, view product details, and search for products.
 
-## React Compiler
+## Technologies Used
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- DummyJSON API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
+- Fetch products from DummyJSON API.
+- Display products with images, names, prices, and ratings.
+- View product details.
+- Search products by name.
+- Loading state.
+- Error handling.
+- Empty results message.
+- Responsive design.
 
-## Expanding the ESLint configuration
+## Project Structure
+- ProductCard.jsx: Displays a single product.
+- ProductList.jsx: Displays the products list.
+- ProductDetails.jsx: Displays selected product details.
+- App.jsx: Manages application state and fetches products.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How to Run the Project
+
+1. Clone the repository.
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+## API
+https://dummyjson.com/products
+
+## Author
+Haifa Ahmad Al-Attar
