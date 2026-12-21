@@ -1,23 +1,25 @@
 
 import { useEffect, useState } from "react";
-import "./App.css";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 
-import ProductList from "./components/ProductList";
-import ProductDetails from "./components/ProductDetails";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import ItemDetails from "./pages/ItemDetails";
+import AddItem from "./pages/AddItem";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     async function fetchProducts() {
       try {
-        setLoading(true);
-        setError("");
-
         const response = await fetch(
           "https://dummyjson.com/products"
         );
@@ -38,72 +40,55 @@ function App() {
     fetchProducts();
   }, []);
 
-  const filteredProducts = products.filter((product) =>
-    product.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  if (loading) {
-    return (
-      <h2 className="text-center text-2xl font-bold p-8">
-        Loading products...
-      </h2>
-    );
-  }
-
-  if (error) {
-    return (
-      <h2 className="text-center text-red-600 font-bold p-8">
-        {error}
-      </h2>
-    );
-  }
-
-  if (products.length === 0) {
-    return (
-      <h2 className="text-center text-xl p-8">
-        No products found.
-      </h2>
-    );
+  function handleAddProduct(newProduct) {
+    setProducts((previousProducts) => [
+      newProduct,
+      ...previousProducts,
+    ]);
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-slate-900 text-white text-center p-8">
-        <h1 className="text-3xl font-bold">
-          My Products Store
-        </h1>
+    <BrowserRouter>
+      <Navbar />
 
-        <p className="text-gray-300 mt-2">
-          Explore Our Products
+      {loading ? (
+        <p className="text-center mt-10 text-xl">
+          Loading products...
         </p>
-      </header>
-
-      <main className="max-w-7xl mx-auto p-6">
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
-          className="w-full p-3 mb-6 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-
-        {filteredProducts.length === 0 ? (
-          <p className="text-center text-gray-600 text-lg">
-            No matching products found.
-          </p>
-        ) : (
-          <ProductList
-            products={filteredProducts}
-            onViewDetails={setSelectedProduct}
+      ) : error ? (
+        <p className="text-center mt-10 text-red-600">
+          {error}
+        </p>
+      ) : (
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home products={products} />
+            }
           />
-        )}
 
-        <ProductDetails
-          product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
-        />
-      </main>
-    </div>
+          <Route
+            path="/items/:id"
+            element={
+              <ItemDetails products={products} />
+            }
+          />
+
+          <Route
+            path="/add-item"
+            element={
+              <AddItem onAddProduct={handleAddProduct} />
+            }
+          />
+
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+        </Routes>
+      )}
+    </BrowserRouter>
   );
 }
 
